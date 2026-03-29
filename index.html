@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation – Faria & Forroukh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* ── VARIABLES ── */
+:root {
+  --gold:      #b8922a;
+  --gold-lt:   #d4aa50;
+  --gold-pale: #f0dfa0;
+  --navy:      #1a2540;
+  --navy-lt:   #253560;
+  --rose:      #7a2535;
+  --rose-lt:   #a03348;
+  --cream:     #fdf9f2;
+  --parchm:    #f3e9d8;
+  --ink:       #120d06;
+  --ink-2:     #1e1408;
+  --ink-3:     #2e200e;
+  --ink-4:     #3d2e1a;
+  --ink-5:     #5a4530;
+  --border:    rgba(184,146,42,0.30);
+  --divider:   rgba(184,146,42,0.22);
+}
+
+/* ── BODY ── */
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: var(--parchm);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px 56px;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 8% 10%,  rgba(184,146,42,0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 92% 90%,  rgba(122,37,53,0.08)  0%, transparent 65%),
+    radial-gradient(ellipse 45% 40% at 88% 8%,   rgba(26,37,64,0.07)   0%, transparent 60%);
+  animation: glow 14s ease-in-out infinite alternate;
+}
+@keyframes glow { 0%{opacity:.7} 100%{opacity:1} }
+
+/* ── PETALS ── */
+.petal { position:fixed; pointer-events:none; z-index:1; animation:petalFall linear infinite; }
+@keyframes petalFall {
+  0%   { transform:translateY(-50px) rotate(0deg);    opacity:0; }
+  6%   { opacity:.6; }
+  94%  { opacity:.3; }
+  100% { transform:translateY(108vh) rotate(480deg) translateX(50px); opacity:0; }
+}
+
+/* ── WRAPPER ── */
+.wrapper {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 780px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* ════════════════════════════════ BISMILLAH ══ */
+.bismillah {
+  width: 100%;
+  text-align: center;
+  padding: 20px 16px 16px;
+  animation: fadeDown .9s ease both;
+}
+@keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+.bism-arabic {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.9rem, 5.5vw, 3rem);
+  color: var(--gold);
+  line-height: 1.55;
+  text-shadow: 0 1px 8px rgba(184,146,42,.2);
+}
+.bism-eng {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.88rem, 2.2vw, 1rem);
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* ════════════════════════════════ CARD SHELL ══ */
+.card {
+  width: 100%;
+  background: var(--cream);
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  box-shadow:
+    0 2px 8px rgba(18,13,6,.07),
+    0 12px 40px rgba(18,13,6,.10),
+    0 40px 80px rgba(18,13,6,.07);
+  overflow: hidden;
+  animation: cardRise 1s cubic-bezier(.2,.8,.3,1) .2s both;
+}
+@keyframes cardRise { from{opacity:0;transform:translateY(36px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+.stripe-top {
+  height: 5px;
+  background: linear-gradient(90deg, var(--navy), var(--gold), var(--gold-lt), var(--gold), var(--navy));
+  background-size: 300% auto;
+  animation: stripeMove 5s linear infinite;
+}
+@keyframes stripeMove { to { background-position: 300% center; } }
+
+.card-frame {
+  margin: 14px;
+  border: 1px solid var(--divider);
+}
+
+/* ════════════════════════════════ HEADER ══ */
+.sec-header {
+  padding: 22px 24px 18px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(184,146,42,.06) 0%, transparent 100%);
+  border-bottom: 1px solid var(--divider);
+}
+.hdr-ornament {
+  display: block;
+  font-size: .95rem;
+  color: var(--gold);
+  letter-spacing: 10px;
+  margin-bottom: 9px;
+  animation: ornPulse 4s ease-in-out infinite;
+}
+@keyframes ornPulse { 0%,100%{letter-spacing:10px;opacity:.75} 50%{letter-spacing:12px;opacity:1} }
+.hdr-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.05rem, 3.8vw, 1.85rem);
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: clamp(2px, 1.8vw, 6px);
+  line-height: 1.25;
+}
+.hdr-sub {
+  font-style: italic;
+  font-size: clamp(0.9rem, 2.2vw, 1.02rem);
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* ════════════════════════════════ COUPLE ══ */
+.sec-couple {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 26px 20px;
+  border-bottom: 1px solid var(--divider);
+}
+.person { text-align: center; padding: 0 10px; }
+.person-tag {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 3px 11px;
+  border-radius: 2px;
+  margin-bottom: 9px;
+}
+.tag-bride { color:var(--rose); background:rgba(122,37,53,.08); border:1px solid rgba(122,37,53,.25); }
+.tag-groom { color:var(--navy); background:rgba(26,37,64,.08);  border:1px solid rgba(26,37,64,.25);  }
+
+.person-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5.5vw, 3.1rem);
+  line-height: 1.1;
+  display: block;
+  margin-bottom: 12px;
+}
+.name-bride { color: var(--rose); }
+.name-groom { color: var(--navy); }
+
+.person-info {
+  font-size: clamp(0.93rem, 2.2vw, 1.03rem);
+  color: var(--ink-3);
+  line-height: 1.75;
+  font-weight: 600;
+}
+.person-info strong {
+  display: block;
+  font-size: 0.7rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 3px;
+}
+.person-addr {
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  font-style: italic;
+  color: var(--ink-5);
+  margin-top: 8px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+/* heart divider */
+.heart-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+.heart-line {
+  width: 1px; height: 36px;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+.heart-icon {
+  font-size: 1.4rem;
+  color: var(--rose-lt);
+  animation: hbeat 1.7s ease-in-out infinite;
+}
+@keyframes hbeat { 0%,100%{transform:scale(1)} 35%{transform:scale(1.22)} 65%{transform:scale(.95)} }
+
+/* ════════════════════════════════ DATE & TIME ══ */
+.sec-datetime {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--divider);
+}
+.dt-cell {
+  padding: 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: background .3s;
+}
+.dt-cell:hover { background: rgba(184,146,42,.04); }
+.dt-cell:first-child { border-right: 1px solid var(--divider); }
+
+.dt-icon  { font-size: 1.2rem; margin-bottom: 4px; display: block; }
+.dt-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 5px;
+}
+.dt-big {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  display: block;
+}
+.dt-main {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.8vw, 1.18rem);
+  font-weight: 700;
+  color: var(--ink-2);
+  display: block;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.dt-sub {
+  font-size: clamp(0.88rem, 2.2vw, 0.98rem);
+  color: var(--ink-4);
+  font-style: italic;
+  font-weight: 600;
+  display: block;
+  line-height: 1.6;
+  margin-top: 3px;
+}
+
+/* ════════════════════════════════ VENUE ══ */
+.sec-venue {
+  padding: 22px 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--divider);
+  background: linear-gradient(180deg, rgba(184,146,42,.04), transparent);
+}
+.venue-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 9px;
+}
+.venue-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.9rem, 5.2vw, 2.8rem);
+  color: var(--navy);
+  display: block;
+  line-height: 1.2;
+  margin-bottom: 9px;
+}
+.venue-addr {
+  font-size: clamp(0.92rem, 2.3vw, 1.03rem);
+  color: var(--ink-3);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 22px;
+  background: var(--navy);
+  color: var(--gold-pale);
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: 1px solid rgba(184,146,42,.35);
+  transition: all .3s ease;
+  box-shadow: 0 3px 14px rgba(26,37,64,.2);
+}
+.map-btn:hover {
+  background: var(--navy-lt);
+  color: var(--gold-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(26,37,64,.28);
+}
+
+/* ════════════════════════════════ MESSAGE ══ */
+.sec-message {
+  padding: 20px 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--divider);
+  background: linear-gradient(135deg, rgba(184,146,42,.05), rgba(122,37,53,.04), rgba(26,37,64,.03));
+}
+.orn-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.orn-row.bot { margin-bottom: 0; margin-top: 12px; }
+.orn-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.orn-star { font-size:.9rem; color:var(--gold); }
+.msg-body {
+  font-size: clamp(0.97rem, 2.5vw, 1.1rem);
+  font-style: italic;
+  color: var(--ink-3);
+  line-height: 1.9;
+  font-weight: 600;
+}
+.msg-em {
+  font-style: normal;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.28em;
+  color: var(--rose-lt);
+}
+
+/* ════════════════════════════════ CONTACT ══ */
+.sec-contact {
+  padding: 18px 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.contact-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.contact-row {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: .5px;
+}
+
+/* ════════════════════════════════ COUNTDOWN ══ */
+.sec-countdown { padding: 18px 28px 24px; text-align: center; }
+.cd-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 14px;
+}
+.cd-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cd-block {
+  background: var(--navy);
+  border-radius: 4px;
+  padding: 12px 16px;
+  min-width: 66px;
+  text-align: center;
+  border: 1px solid rgba(184,146,42,.25);
+  box-shadow: 0 4px 16px rgba(26,37,64,.18);
+  animation: cdFloat 3.5s ease-in-out infinite;
+  transition: transform .25s ease;
+}
+.cd-block:nth-child(1){animation-delay:0s}
+.cd-block:nth-child(3){animation-delay:.15s}
+.cd-block:nth-child(5){animation-delay:.30s}
+.cd-block:nth-child(7){animation-delay:.45s}
+@keyframes cdFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+.cd-block:hover { transform: translateY(-7px) scale(1.05) !important; }
+.cd-num {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+  font-weight: 700;
+  color: var(--gold-pale);
+  display: block;
+  line-height: 1;
+}
+.cd-lbl {
+  font-size: 0.58rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(240,223,160,.6);
+  margin-top: 5px;
+  font-weight: 700;
+  display: block;
+}
+.cd-sep {
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-weight: 700;
+  padding-bottom: 18px;
+  opacity: .7;
+  animation: blink 1s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:.6} 50%{opacity:1} }
+
+.stripe-bot {
+  height: 5px;
+  background: linear-gradient(90deg, var(--gold), var(--navy), var(--navy-lt), var(--navy), var(--gold));
+  background-size: 300% auto;
+  animation: stripeMove 5s linear infinite reverse;
+}
+
+/* ── FOOTER ── */
+.footer-note {
+  width: 100%;
+  text-align: center;
+  padding: 14px 16px 0;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  color: var(--ink-5);
+  font-style: italic;
+  font-weight: 600;
+  animation: fadeUp .8s ease 1.6s both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── STAGGER REVEALS ── */
+.rv { opacity:0; animation:revUp .65s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes revUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+.d1{animation-delay:.50s} .d2{animation-delay:.65s} .d3{animation-delay:.78s}
+.d4{animation-delay:.90s} .d5{animation-delay:1.02s} .d6{animation-delay:1.14s}
+.d7{animation-delay:1.26s}
+
+/* ══════════════════════════
+   RESPONSIVE ≤ 640px
+══════════════════════════ */
+@media (max-width: 640px) {
+  body { padding: 16px 10px 44px; }
+  .card-frame { margin: 10px; }
+
+  .sec-couple {
+    grid-template-columns: 1fr;
+    padding: 22px 16px;
+  }
+  .heart-div {
+    flex-direction: row;
+    padding: 14px 0;
+  }
+  .heart-line {
+    width: 50px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .sec-venue   { padding: 18px 16px; }
+  .sec-message { padding: 16px 14px; }
+  .sec-contact { padding: 14px 12px; }
+  .sec-countdown { padding: 14px 12px 20px; }
+  .contact-row { gap: 20px; }
+  .cd-block { min-width: 58px; padding: 10px 13px; }
+}
+
+/* ══════════════════════════
+   RESPONSIVE ≤ 420px
+══════════════════════════ */
+@media (max-width: 420px) {
+  body { padding: 10px 7px 36px; }
+  .card-frame { margin: 7px; }
+
+  /* stack date & time on very small screens */
+  .sec-datetime { grid-template-columns: 1fr; }
+  .dt-cell:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .contact-row { flex-direction: column; gap: 8px; align-items: center; }
+  .cd-block { min-width: 50px; padding: 9px 10px; }
+  .cd-num   { font-size: 1.2rem; }
+  .sec-venue { padding: 16px 12px; }
+  .sec-couple { padding: 18px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- BISMILLAH -->
+  <div class="bismillah">
+    <div class="bism-arabic">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="bism-eng">Bismillahir Rahmanir Rahim &mdash; In the name of Allah, the Most Gracious, the Most Merciful</div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+    <div class="stripe-top"></div>
+    <div class="card-frame">
+
+      <!-- HEADER -->
+      <div class="sec-header rv d1">
+        <span class="hdr-ornament">✦ &nbsp; ✦ &nbsp; ✦</span>
+        <div class="hdr-title">Wedding Ceremony</div>
+        <div class="hdr-sub">With the blessings of Almighty Allah &mdash; we joyfully invite you to celebrate this sacred union</div>
+      </div>
+
+      <!-- COUPLE -->
+      <div class="sec-couple rv d2">
+
+        <div class="person">
+          <div class="person-tag tag-bride">The Bride</div>
+          <span class="person-name name-bride">Faria Hossain</span>
+          <div class="person-info">
+            <strong>Daughter of</strong>
+            Mr. Zakir Hossain<br>
+            &amp; Mrs. Syeda Nur Jahan Begum
+          </div>
+          <div class="person-addr">Jakir Manzil, Muradnagor Aturardepu,<br>Bayezid, Chattogram</div>
+        </div>
+
+        <div class="heart-div">
+          <div class="heart-line"></div>
+          <div class="heart-icon">♥</div>
+          <div class="heart-line"></div>
+        </div>
+
+        <div class="person">
+          <div class="person-tag tag-groom">The Groom</div>
+          <span class="person-name name-groom">Forroukh Ahmed Rakib</span>
+          <div class="person-info">
+            <strong>Son of</strong>
+            Alhaj Dr. Nurul Amin<br>
+            &amp; Mrs. Farida Yeasmin
+          </div>
+          <div class="person-addr">Sultan Rashid Manzil, South Hulain,<br>Yakubdandi, Patiya, Chattogram</div>
+        </div>
+
+      </div>
+
+      <!-- DATE & TIME — 2 equal columns -->
+      <div class="sec-datetime rv d3">
+
+        <div class="dt-cell">
+          <span class="dt-icon">📅</span>
+          <span class="dt-label">Date</span>
+          <span class="dt-big">04</span>
+          <span class="dt-main">April 2026</span>
+          <span class="dt-sub">Saturday</span>
+        </div>
+
+        <div class="dt-cell">
+          <span class="dt-icon">🕖</span>
+          <span class="dt-label">Reception Begins</span>
+          <span class="dt-big">7:00 PM</span>
+          <span class="dt-main">Evening</span>
+          <span class="dt-sub">Dinner will be served<br>All are most welcome</span>
+        </div>
+
+      </div>
+
+      <!-- VENUE -->
+      <div class="sec-venue rv d4">
+        <span class="venue-label">📍 &nbsp; Venue</span>
+        <span class="venue-name">A. K. Convention Hall</span>
+        <div class="venue-addr">350, Arakan Road, Badurtola,<br>Bahaddarhat, Chattogram &mdash; 4000</div>
+        <a class="map-btn" href="https://maps.app.goo.gl/r2XW3EUwcQ7FEJqK6" target="_blank" rel="noopener">
+          🗺️ &nbsp; Open in Google Maps
+        </a>
+      </div>
+
+      <!-- MESSAGE -->
+      <div class="sec-message rv d5">
+        <div class="orn-row">
+          <div class="orn-line"></div><span class="orn-star">✦</span><div class="orn-line"></div>
+        </div>
+        <div class="msg-body">
+          Two hearts, one destiny &mdash; united by <span class="msg-em">Allah's</span> boundless grace.<br>
+          Your presence is not just an invitation accepted, but a blessing bestowed.<br>
+          Come, witness and celebrate this sacred bond of love with us.
+        </div>
+        <div class="orn-row bot">
+          <div class="orn-line"></div><span class="orn-star">✦</span><div class="orn-line"></div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="sec-contact rv d6">
+        <span class="contact-label">📞 &nbsp; Contact &amp; RSVP</span>
+        <div class="contact-row">
+          <div class="contact-item"><span>📱</span> 01866-829984</div>
+          <div class="contact-item"><span>📱</span> 01815-695032</div>
+        </div>
+      </div>
+
+      <!-- COUNTDOWN -->
+      <div class="sec-countdown rv d7">
+        <span class="cd-label">⏳ &nbsp; Counting down to the celebration</span>
+        <div class="cd-row">
+          <div class="cd-block"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-block"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Hours</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-block"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Mins</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-block"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">Secs</span></div>
+        </div>
+      </div>
+
+    </div><!-- /card-frame -->
+    <div class="stripe-bot"></div>
+  </div><!-- /card -->
+
+  <div class="footer-note">
+    Faria &amp; Forroukh &nbsp;·&nbsp; 4th April 2026 &nbsp;·&nbsp; A. K. Convention Hall, Chattogram &nbsp;·&nbsp; Jazak Allah Khair
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+/* PETALS */
+const P = ['🌸','🌺','🌹','🌷','💮'];
+for (let i = 0; i < 20; i++) {
+  const el = document.createElement('div');
+  el.className = 'petal';
+  el.textContent = P[i % P.length];
+  const sz = 0.65 + Math.random() * 0.75;
+  el.style.cssText = [
+    `left:${Math.random()*100}vw`,
+    `font-size:${sz}rem`,
+    `opacity:${0.22 + Math.random()*0.42}`,
+    `animation-duration:${11+Math.random()*13}s`,
+    `animation-delay:${Math.random()*22}s`
+  ].join(';');
+  document.body.appendChild(el);
+}
+
+/* COUNTDOWN */
+const TARGET = new Date('2026-04-04T19:00:00');
+const pad = n => String(n).padStart(2,'0');
+function tick() {
+  const diff = TARGET - Date.now();
+  if (diff <= 0) {
+    document.querySelector('.sec-countdown').innerHTML =
+      `<div style="font-family:'Great Vibes',cursive;font-size:clamp(1.3rem,5vw,1.9rem);color:#a03348;padding:10px 0;line-height:1.5;text-align:center">
+        🎊 Alhamdulillah — The Celebration Has Begun! 🎊
+      </div>`;
+    return;
+  }
+  document.getElementById('cd-d').textContent = pad(Math.floor(diff/86400000));
+  document.getElementById('cd-h').textContent = pad(Math.floor(diff%86400000/3600000));
+  document.getElementById('cd-m').textContent = pad(Math.floor(diff%3600000/60000));
+  document.getElementById('cd-s').textContent = pad(Math.floor(diff%60000/1000));
+}
+tick(); setInterval(tick, 1000);
+
+/* DESKTOP TILT */
+if (window.innerWidth > 640) {
+  const card = document.querySelector('.card');
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX/window.innerWidth  - .5) * 2.8;
+    const y = (e.clientY/window.innerHeight - .5) * 1.9;
+    card.style.transform  = `perspective(1100px) rotateY(${x}deg) rotateX(${-y}deg)`;
+    card.style.transition = 'transform .08s ease';
+  });
+  document.addEventListener('mouseleave', () => {
+    card.style.transform  = '';
+    card.style.transition = 'transform .55s ease';
+  });
+}
+</script>
+</body>
+</html>
